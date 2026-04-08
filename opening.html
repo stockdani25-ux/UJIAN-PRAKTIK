@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Galactic Launch | VIMSATHI ARTHAFA FEST</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 40% 50%, #0a0f2a, #02010a);
+            font-family: 'Orbitron', 'Segoe UI', monospace;
+        }
+        /* Bintang berkedip CSS */
+        .stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle 3s infinite alternate;
+        }
+        @keyframes twinkle {
+            0% { opacity: 0.1; transform: scale(1);}
+            100% { opacity: 1; transform: scale(1.2);}
+        }
+        /* Container teks awal (di atas & bawah tombol) */
+        .pre-text {
+            position: fixed;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 18;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .pre-text.hide-pre {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .above-btn {
+            top: 20%;
+        }
+        .below-btn {
+            bottom: 20%;
+        }
+        .pre-title {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(1.2rem, 5vw, 2rem);
+            font-weight: 600;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #e0c3ff, #ffd966, #88ddff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 12px rgba(255,220,100,0.5);
+            margin-bottom: 12px;
+        }
+        .pre-sub {
+            font-family: 'Rajdhani', monospace;
+            font-size: clamp(0.9rem, 4vw, 1.4rem);
+            letter-spacing: 1px;
+            color: #b9d9ff;
+            text-shadow: 0 0 8px #4a6eff;
+            background: rgba(0,0,0,0.3);
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+        }
+        .pre-generation {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(1rem, 4.5vw, 1.6rem);
+            font-weight: 500;
+            color: #ffddbb;
+            text-shadow: 0 0 10px #ffaa66;
+            background: linear-gradient(120deg, #ffcc88, #ffaaff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-top: 8px;
+        }
+        /* Tombol kosmik */
+        .cosmic-btn {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffd966, #ffaa33);
+            box-shadow: 0 0 50px gold, 0 0 100px #ff44cc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 20;
+            animation: pulse 2.2s infinite ease;
+            transition: 0.08s linear;
+            border: 2px solid rgba(255,215,0,0.8);
+        }
+        .cosmic-btn span {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #fff, #ffdd99);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px orange;
+        }
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1);}
+            50% { transform: translate(-50%, -50%) scale(1.05);}
+            100% { transform: translate(-50%, -50%) scale(1);}
+        }
+        .cosmic-btn.hide {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0);
+            pointer-events: none;
+            transition: 0.05s;
+        }
+        /* Teks akhir (setelah ledakan) */
+        .epic-text {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 25;
+            opacity: 0;
+            visibility: hidden;
+            width: 90%;
+        }
+        .epic-text.show {
+            animation: fadeScale 1s forwards;
+            visibility: visible;
+        }
+        @keyframes fadeScale {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.7); filter: blur(8px);}
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(0);}
+        }
+        .main-title {
+            font-size: clamp(2rem, 10vw, 4.5rem);
+            background: linear-gradient(135deg, #fff, #aaf, #ffcc88);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            white-space: nowrap;
+        }
+        .sub-title {
+            font-size: clamp(1.2rem, 6vw, 2.5rem);
+            background: radial-gradient(circle, #ffdd99, #ffaa55);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: 0.2em;
+        }
+        @media (max-width: 640px) {
+            .cosmic-btn { width: 180px; height: 180px; }
+            .cosmic-btn span { font-size: 1.3rem; }
+            .main-title { white-space: normal; }
+            .above-btn { top: 12%; }
+            .below-btn { bottom: 12%; }
+        }
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 15;
+        }
+    </style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<canvas id="canvas"></canvas>
+
+<!-- Teks awal di atas tombol -->
+<div class="pre-text above-btn" id="preAbove">
+    <div class="pre-title">✦ Vimsathi Arthafa Fest ✦</div>
+    <div class="pre-sub">Ujian Praktik SMA Mutiara</div>
+</div>
+
+<!-- Tombol utama -->
+<div class="cosmic-btn" id="btn"><span>✦ BUKA ✦</span></div>
+
+<!-- Teks awal di bawah tombol -->
+<div class="pre-text below-btn" id="preBelow">
+    <div class="pre-generation">✨ 20th Generations ✨</div>
+</div>
+
+<!-- Teks akhir (muncul setelah ledakan) -->
+<div class="epic-text" id="epic">
+    <div class="main-title">VIMSATHI ARTHAFA FEST</div>
+    <div class="sub-title">✦ STARTED ✦</div>
+</div>
+
+<script>
+    (function(){
+        // Bintang latar
+        const starsDiv = document.getElementById('stars');
+        for(let i=0;i<250;i++){
+            let s = document.createElement('div');
+            s.className = 'star';
+            let size = 1+Math.random()*3;
+            s.style.width = size+'px';
+            s.style.height = size+'px';
+            s.style.left = Math.random()*100+'%';
+            s.style.top = Math.random()*100+'%';
+            s.style.animationDelay = Math.random()*5+'s';
+            s.style.animationDuration = 1.5+Math.random()*2+'s';
+            starsDiv.appendChild(s);
+        }
+
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const btn = document.getElementById('btn');
+        const epicDiv = document.getElementById('epic');
+        const preAbove = document.getElementById('preAbove');
+        const preBelow = document.getElementById('preBelow');
+        
+        let w = window.innerWidth, h = window.innerHeight;
+        let launched = false;
+        let particles = [];
+        let ambientParticles = [];
+        let state = 'idle'; // idle, exploding, ambient
+        let animId = null;
+
+        function resize() {
+            w = window.innerWidth;
+            h = window.innerHeight;
+            canvas.width = w;
+            canvas.height = h;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // Ledakan partikel supernova
+        function createExplosion(cx, cy) {
+            let pts = [];
+            let colors = ['#FFD966','#FF44CC','#00FFFF','#AA66FF','#FFAA55','#FF6699'];
+            for(let i=0;i<400;i++){
+                let angle = Math.random() * Math.PI * 2;
+                let speed = 5 + Math.random() * 20;
+                let vx = Math.cos(angle) * speed * (0.7+Math.random()*0.8);
+                let vy = Math.sin(angle) * speed * (0.7+Math.random()*0.8);
+                pts.push({
+                    x: cx, y: cy, vx: vx, vy: vy,
+                    size: 2+Math.random()*8,
+                    color: colors[Math.floor(Math.random()*colors.length)],
+                    alpha: 1,
+                    decay: 0.008 + Math.random()*0.01
+                });
+            }
+            return pts;
+        }
+
+        function updateExplosion() {
+            for(let i=0;i<particles.length;i++){
+                let p = particles[i];
+                p.vx *= 0.98;
+                p.vy *= 0.98;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.alpha -= p.decay;
+                if(p.alpha <= 0.02 || p.x < -200 || p.x > w+200 || p.y < -200 || p.y > h+200){
+                    particles.splice(i,1);
+                    i--;
+                }
+            }
+            return particles.length === 0;
+        }
+
+        function drawExplosion() {
+            for(let p of particles){
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.shadowBlur = p.size * 2;
+                ctx.shadowColor = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size*0.8, 0, Math.PI*2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // Partikel ambient setelah ledakan
+        function initAmbient() {
+            let amb = [];
+            for(let i=0;i<120;i++){
+                amb.push({
+                    x: Math.random()*w, y: Math.random()*h,
+                    vx: (Math.random()-0.5)*0.4, vy: (Math.random()-0.5)*0.3,
+                    size: 1+Math.random()*4,
+                    color: `hsl(${Math.random()*60+260}, 80%, 65%)`,
+                    alpha: 0.3+Math.random()*0.4
+                });
+            }
+            return amb;
+        }
+
+        function updateAmbient() {
+            for(let p of ambientParticles){
+                p.x += p.vx;
+                p.y += p.vy;
+                if(p.x<-50) p.x = w+50;
+                if(p.x>w+50) p.x = -50;
+                if(p.y<-50) p.y = h+50;
+                if(p.y>h+50) p.y = -50;
+                p.alpha = 0.3 + Math.sin(Date.now()*0.002)*0.15;
+            }
+        }
+
+        function drawAmbient() {
+            for(let p of ambientParticles){
+                ctx.beginPath();
+                ctx.globalAlpha = p.alpha;
+                ctx.arc(p.x, p.y, p.size*0.7, 0, Math.PI*2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0,0,w,h);
+            if(state === 'exploding'){
+                let done = updateExplosion();
+                drawExplosion();
+                if(done){
+                    state = 'ambient';
+                    ambientParticles = initAmbient();
+                    epicDiv.classList.add('show');
+                }
+            } else if(state === 'ambient'){
+                updateAmbient();
+                drawAmbient();
+            }
+            animId = requestAnimationFrame(animate);
+        }
+
+        function startExplosion(centerX, centerY){
+            if(launched) return;
+            launched = true;
+            btn.classList.add('hide');
+            // Sembunyikan teks awal dengan efek smooth
+            preAbove.classList.add('hide-pre');
+            preBelow.classList.add('hide-pre');
+            state = 'exploding';
+            particles = createExplosion(centerX, centerY);
+            if(!animId) animate();
+        }
+
+        function handleTap(e){
+            if(launched) return;
+            e.preventDefault();
+            const rect = btn.getBoundingClientRect();
+            let cx = rect.left + rect.width/2;
+            let cy = rect.top + rect.height/2;
+            startExplosion(cx, cy);
+        }
+
+        btn.addEventListener('click', handleTap);
+        btn.addEventListener('touchstart', handleTap, {passive:false});
+        // Mulai animasi idle
+        animate();
+    })();
+</script>
+</body>
+</html>
